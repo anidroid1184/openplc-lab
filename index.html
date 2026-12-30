@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>OpenPLC: aprende PLC desde cero</title>
+<meta name="description" content="Aprende PLC desde cero: una ruta gratuita con lecciones cortas, dispositivos interactivos y un simulador ladder en el navegador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top" id="top"><a class="logo" href="#ruta">OpenPLC</a><span class="stat" id="streak"></span><span class="stat" id="xp"></span><a href="#perfil" id="who"></a></header>
+<div id="home">
+  <section class="hero"><div class="in">
+    <div><h1>Aprende PLC desde cero</h1><p id="lead"></p><button class="go sun" id="cta"></button></div>
+    <div id="mascot"></div>
+  </div></section>
+  <main id="path"></main>
+  <footer><div><h2>Modo libre</h2><p>Un simulador abierto con cinco máquinas para inventar tus propios programas.</p></div><button class="go sun" id="freego">Abrir el simulador</button></footer>
+</div>
+<main id="perfil" hidden></main>
+
+<div id="play" hidden>
+  <div class="ptop"><button class="x" id="quit" aria-label="Salir de la lección">✕</button><div class="prog" role="progressbar" aria-label="Avance de la lección" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+  <div class="stage" id="stage"></div>
+  <div class="foot" id="foot"><div class="fin"><div id="fb" aria-live="polite"></div><button class="go" id="next"></button></div></div>
+</div>
+
+<div id="lab" hidden>
+  <div class="ptop"><button class="x" id="labquit" aria-label="Salir de la práctica">✕</button><b class="cond">Práctica en el simulador</b></div>
+  <div class="cols">
+  <section class="field">
+    <h2 id="title"></h2><p class="goal" id="goal"></p>
+    <label id="freebox" hidden><span id="freelbl"></span><select id="free"></select></label>
+    <details id="idea"><summary></summary><p></p></details>
+    <svg id="scene" viewBox="0 0 360 190" role="img"></svg>
+    <div class="plc"><div class="r" id="ins"></div><div class="r" id="outs"></div></div>
+  </section>
+  <section class="work">
+    <div class="bar"><button id="run"></button><span class="seg" id="speed"></span><button id="step"></button></div>
+    <div class="phases" id="phases"><span></span><span></span><span></span></div>
+    <p class="meta" id="meta"></p>
+    <div class="lad" id="ladder"></div>
+    <p class="warn" id="warn" hidden></p>
+    <div id="insp" hidden></div>
+    <div class="bar"><button id="addr"></button><button id="undo"></button><button id="redo"></button></div>
+    <div class="bar"><button id="check" class="go"></button><button id="hint"></button><button id="sol"></button><button id="reset"></button></div>
+    <div id="result" aria-live="polite"></div>
+    <details class="st" id="st"><summary></summary><p class="meta" id="stnote"></p><pre></pre><button id="copy"></button></details>
+  </section></div>
+</div>
+
+<div id="sheet" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="shname"><h2 id="shname"></h2><p id="shsub"></p><p class="meta" id="shmeta"></p><button class="go" id="shgo"></button><button class="quiet" id="shno">Cerrar</button></div></div>
+<script src="engine.js"></script><script src="ladder.js"></script><script src="devices.js"></script><script src="course.js"></script><script src="lab.js"></script><script src="main.js"></script>
+</body></html>
