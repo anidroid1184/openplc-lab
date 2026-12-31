@@ -1,25 +1,21 @@
-# OpenPLC (nombre provisional)
+# OpenPLC Lab
 
-Plataforma web abierta para aprender PLC desde cero, en español.
+Plataforma web abierta para aprender a programar PLC desde cero, en español. El nombre es provisional.
 
-Una ruta de niveles de colores, con lecciones cortas y un robot guía, va de los fundamentos a los temas avanzados.
+**Ábrela aquí:** https://anidroid1184.github.io/openplc-lab/
 
-- 8 niveles y 45 paradas: 30 lecciones, 7 prácticas y 8 repasos.
-- Dispositivos interactivos: pulsadores, sensores, relés, motores, cilindros y más.
-- Simulador ladder con ciclo de scan, temporizadores, contadores y cinco máquinas.
-- Perfiles locales: el avance se guarda en el navegador. No hay cuentas ni servidor.
+## Qué hace
 
-## Abrirlo
+- **Ruta de aprendizaje:** 8 niveles y 45 paradas (30 lecciones, 7 prácticas y 8 repasos), con un robot guía. Empieza por qué es una entrada y llega a los temas avanzados.
+- **Dispositivos interactivos:** pulsadores, sensores, relés, motores, cilindros y más.
+- **Simulador ladder:** ciclo de scan, temporizadores, contadores y cinco máquinas para controlar.
+- **Perfiles:** varias personas pueden usar el mismo equipo, cada una con su avance.
 
-No necesita instalación ni compilación. Abre `index.html` en el navegador.
+## Cómo está hecho
 
-## Publicarlo en GitHub Pages
+JavaScript puro, sin compilación ni servidor. El motor repite el ciclo de un PLC: lee las entradas, resuelve el diagrama y escribe las salidas. Los perfiles se guardan en el navegador; no hay cuentas.
 
-En **Settings > Pages**, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`.
-
-## Archivos
-
-| Archivo | Contenido |
+| Archivo | Qué hace |
 | --- | --- |
 | `course.js` | Niveles, lecciones y preguntas |
 | `devices.js` | Dispositivos interactivos |
@@ -29,4 +25,10 @@ En **Settings > Pages**, elige **Deploy from a branch**, la rama `main` y la car
 | `main.js` | Ruta, lecciones y perfiles |
 | `style.css` | Estilos |
 
-El contenido didáctico todavía necesita la revisión de alguien con experiencia en PLC.
+## Abrirla en tu equipo
+
+Descarga el repositorio y abre `index.html` en el navegador. Cada push a `main` actualiza la página.
+
+## Estado
+
+En línea y lista para practicar. El contenido didáctico todavía necesita la revisión de alguien con experiencia en PLC.
