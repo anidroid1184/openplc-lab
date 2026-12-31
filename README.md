@@ -4,6 +4,12 @@ Plataforma web abierta para aprender a programar PLC desde cero, en español. El
 
 **Ábrela aquí:** https://anidroid1184.github.io/openplc-lab/
 
+![Portada de OpenPLC Lab](docs/captura.jpg)
+
+## Por qué existe
+
+Aprender PLC suele depender de tener el equipo, que es costoso, o de un laboratorio. La idea de este proyecto es hacerlo más democrático: simular el comportamiento de un PLC en el navegador y llevar de la mano a quien nunca ha visto uno, desde los fundamentos hasta lo avanzado.
+
 ## Qué hace
 
 - **Ruta de aprendizaje:** 8 niveles y 45 paradas (30 lecciones, 7 prácticas y 8 repasos), con un robot guía. Empieza por qué es una entrada y llega a los temas avanzados.
@@ -25,10 +31,31 @@ JavaScript puro, sin compilación ni servidor. El motor repite el ciclo de un PL
 | `main.js` | Ruta, lecciones y perfiles |
 | `style.css` | Estilos |
 
-## Abrirla en tu equipo
+## Instalar y ejecutar
 
-Descarga el repositorio y abre `index.html` en el navegador. Cada push a `main` actualiza la página.
+No hay nada que instalar ni compilar. Solo necesitas [Git](https://git-scm.com) y un navegador.
+
+```sh
+git clone https://github.com/anidroid1184/openplc-lab.git
+cd openplc-lab
+```
+
+Abre `index.html` con doble clic. También puedes bajar el ZIP desde el botón **Code** de GitHub.
+
+## Haz tu propia versión
+
+1. Haz un fork de este repositorio en GitHub.
+2. En tu copia, abre **Settings > Pages**, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`, y guarda.
+3. En uno o dos minutos queda en `https://tu-usuario.github.io/openplc-lab/`. Desde ahí, cada push a `main` la actualiza.
+
+Para cambiar o agregar lecciones, edita `course.js`: cada nivel de `UNITS` tiene nombre, color y sus paradas. Los tipos de paso (explicación, actividad, pregunta, ordenar, emparejar y ladder) están definidos al comienzo del archivo. En las preguntas, la primera opción es la correcta; la app las mezcla.
 
 ## Estado
 
-En línea y lista para practicar. El contenido didáctico todavía necesita la revisión de alguien con experiencia en PLC.
+En línea y lista para practicar. Los perfiles y el avance se guardan solo en el navegador. El contenido didáctico todavía necesita la revisión de alguien con experiencia en PLC.
+
+## Planes a futuro
+
+- [ ] Mejorar el diseño de la plataforma y de las lecciones.
+- [ ] Servicio web de registro, para que cada estudiante tenga su cuenta.
+- [ ] Seguimiento del progreso desde cualquier equipo.
