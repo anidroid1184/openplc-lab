@@ -17,6 +17,25 @@ Aprender PLC suele depender de tener el equipo, que es costoso, o de un laborato
 - **Simulador ladder:** ciclo de scan, temporizadores, contadores y cinco máquinas para controlar.
 - **Perfiles:** varias personas pueden usar el mismo equipo, cada una con su avance.
 
+## Recorrido
+
+De la ruta de lecciones al simulador:
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/ruta.jpg" alt="La ruta: ocho niveles, cada uno con su color y sus paradas"><br><b>La ruta</b><br>Ocho niveles, cada uno con su color y sus paradas.</td>
+<td width="50%" valign="top"><img src="docs/leccion.jpg" alt="Lecciones con dispositivos: mueves la caja y ves cuándo cambia la señal del sensor"><br><b>Lecciones con dispositivos</b><br>Mueves la caja y ves cuándo cambia la señal del sensor.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/actuador.jpg" alt="Actuadores en acción: la electroválvula deja pasar el aire y el cilindro empuja"><br><b>Actuadores en acción</b><br>La electroválvula deja pasar el aire y el cilindro empuja.</td>
+<td width="50%" valign="top"><img src="docs/lab.jpg" alt="Simulador ladder: un semáforo con temporizadores, corriendo en vivo"><br><b>Simulador ladder</b><br>Un semáforo con temporizadores, corriendo en vivo.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/tanque.jpg" alt="Prácticas que se revisan solas: el programa se prueba en una máquina nueva y dice qué cumplió"><br><b>Prácticas que se revisan solas</b><br>El programa se prueba en una máquina nueva y dice qué cumplió.</td>
+<td width="50%" valign="top"><img src="docs/perfil.jpg" alt="Perfil: paradas, días de estudio y avance por nivel"><br><b>Perfil</b><br>Paradas, días de estudio y avance por nivel.</td>
+</tr>
+</table>
+
 ## Cómo está hecho
 
 JavaScript puro, sin compilación ni servidor. El motor repite el ciclo de un PLC: lee las entradas, resuelve el diagrama y escribe las salidas. Los perfiles se guardan en el navegador; no hay cuentas.
