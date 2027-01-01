@@ -1,97 +1,97 @@
 # OpenPLC Lab
 
-Plataforma web abierta para aprender a programar PLC desde cero, en español. El nombre es provisional.
+An open web platform to learn PLC programming from scratch, in Spanish. The name is provisional.
 
-**Ábrela aquí:** https://anidroid1184.github.io/openplc-lab/
+**Open it here:** https://anidroid1184.github.io/openplc-lab/
 
-![Portada de OpenPLC Lab](docs/captura.jpg)
+![OpenPLC Lab home](docs/captura.jpg)
 
-## Por qué existe
+## Why it exists
 
-Aprender PLC suele depender de tener el equipo, que es costoso, o de un laboratorio. La idea de este proyecto es hacerlo más democrático: simular el comportamiento de un PLC en el navegador y llevar de la mano a quien nunca ha visto uno, desde los fundamentos hasta lo avanzado.
+Learning PLCs usually depends on having the equipment, which is expensive, or on a lab. The idea of this project is to make it more democratic: to simulate the behavior of a PLC in the browser and guide someone who has never seen one, from the basics to the advanced topics.
 
-## Qué hace
+## What it does
 
-- **Ruta de aprendizaje:** 8 niveles y 55 paradas (30 lecciones, 10 prácticas de cableado 3D, 7 prácticas de programación y 8 repasos), con un robot guía. Empieza por qué es una entrada y llega a los temas avanzados.
-- **Dispositivos interactivos:** pulsadores, sensores, relés, motores, cilindros y más.
-- **Prácticas 3D:** un tablero con fuente, PLC, botones, sensores, lámparas, motor y cilindro. Unes los bornes con cables, ves correr la corriente, provocas un cortocircuito sin peligro y reparas averías.
-- **Taller 3D libre:** eliges las piezas y el programa, y cableas lo que quieras.
-- **Simulador ladder:** ciclo de scan, temporizadores, contadores y cinco máquinas en 3D para controlar.
-- **Perfiles:** varias personas pueden usar el mismo equipo, cada una con su avance.
+- **Learning path:** 8 levels and 55 stops (30 lessons, 10 3D wiring exercises, 7 programming exercises and 8 reviews), with a robot as a guide. It starts with what an input is and reaches the advanced topics.
+- **Interactive devices:** push buttons, sensors, relays, motors, cylinders and more.
+- **3D exercises:** a board with a power supply, a PLC, buttons, sensors, lamps, a motor and a cylinder. You join the terminals with wires, watch the current flow, cause a short circuit without danger and repair faults.
+- **Free 3D workshop:** you choose the parts and the program, and wire whatever you like.
+- **Ladder simulator:** scan cycle, timers, counters and five machines in 3D to control.
+- **Profiles:** several people can use the same device, each with their own progress.
 
-## Recorrido
+## Tour
 
-De la ruta de lecciones a las prácticas 3D y el simulador:
+From the lesson path to the 3D exercises and the simulator:
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/tablero3d.jpg" alt="Tablero 3D completo: tres entradas, el PLC y tres salidas, con la corriente corriendo por los cables"><br><b>Prácticas 3D</b><br>Cableas un tablero completo y el PLC ejecuta su programa de verdad.</td>
-<td width="50%" valign="top"><img src="docs/cablear.jpg" alt="Conectar un pulsador: la pista señala los dos bornes que faltan por unir"><br><b>Borne por borne</b><br>Tocas dos bornes para unirlos. Si te atascas, la pista los señala.</td>
+<td width="50%" valign="top"><img src="docs/tablero3d.jpg" alt="Complete 3D board: three inputs, the PLC and three outputs, with current flowing through the wires"><br><b>3D exercises</b><br>You wire a complete board and the PLC really runs its program.</td>
+<td width="50%" valign="top"><img src="docs/cablear.jpg" alt="Connecting a push button: the hint points at the two terminals still to be joined"><br><b>Terminal by terminal</b><br>You tap two terminals to join them. If you get stuck, the hint points at them.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/taller.jpg" alt="Taller 3D libre: un selector y tres lámparas conectadas como semáforo"><br><b>Taller 3D libre</b><br>Eliges las piezas y el programa, y pruebas tus ideas.</td>
-<td width="50%" valign="top"><img src="docs/perfil.jpg" alt="Perfil: paradas, días de estudio y avance por nivel"><br><b>Perfil</b><br>Paradas, días de estudio y avance por nivel.</td>
+<td width="50%" valign="top"><img src="docs/taller.jpg" alt="Free 3D workshop: a selector switch and three lamps connected as a traffic light"><br><b>Free 3D workshop</b><br>You choose the parts and the program, and try out your ideas.</td>
+<td width="50%" valign="top"><img src="docs/perfil.jpg" alt="Profile: stops, study days and progress by level"><br><b>Profile</b><br>Stops, study days and progress by level.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/ruta.jpg" alt="La ruta: ocho niveles, cada uno con su color y sus paradas"><br><b>La ruta</b><br>Ocho niveles, cada uno con su color y sus paradas.</td>
-<td width="50%" valign="top"><img src="docs/leccion.jpg" alt="Lecciones con dispositivos: mueves la caja y ves cuándo cambia la señal del sensor"><br><b>Lecciones con dispositivos</b><br>Mueves la caja y ves cuándo cambia la señal del sensor.</td>
+<td width="50%" valign="top"><img src="docs/ruta.jpg" alt="The path: eight levels, each with its color and its stops"><br><b>The path</b><br>Eight levels, each with its color and its stops.</td>
+<td width="50%" valign="top"><img src="docs/leccion.jpg" alt="Lessons with devices: you move the box and see when the sensor signal changes"><br><b>Lessons with devices</b><br>You move the box and see when the sensor signal changes.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/actuador.jpg" alt="Actuadores en acción: la electroválvula deja pasar el aire y el cilindro empuja"><br><b>Actuadores en acción</b><br>La electroválvula deja pasar el aire y el cilindro empuja.</td>
-<td width="50%" valign="top"><img src="docs/lab.jpg" alt="Simulador ladder: un semáforo con temporizadores, corriendo en vivo"><br><b>Simulador ladder</b><br>Un semáforo con temporizadores, corriendo en vivo.</td>
+<td width="50%" valign="top"><img src="docs/actuador.jpg" alt="Actuators in action: the solenoid valve lets the air through and the cylinder pushes"><br><b>Actuators in action</b><br>The solenoid valve lets the air through and the cylinder pushes.</td>
+<td width="50%" valign="top"><img src="docs/lab.jpg" alt="Ladder simulator: a traffic light with timers, running live"><br><b>Ladder simulator</b><br>A traffic light with timers, running live.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/tanque.jpg" alt="Prácticas que se revisan solas: el programa se prueba en una máquina nueva y dice qué cumplió"><br><b>Prácticas que se revisan solas</b><br>El programa se prueba en una máquina nueva y dice qué cumplió.</td>
+<td width="50%" valign="top"><img src="docs/tanque.jpg" alt="Exercises that check themselves: the program is tested on a fresh machine and says what it achieved"><br><b>Exercises that check themselves</b><br>The program is tested on a fresh machine and says what it achieved.</td>
 </tr>
 </table>
 
-## Cómo está hecho
+## How it is made
 
-JavaScript puro, sin compilación ni servidor. Las escenas 3D usan [three.js](https://threejs.org) (licencia MIT), incluida en `lib/`, y se cargan solo cuando abres una práctica. Si el equipo no puede mostrar 3D, el simulador usa su dibujo 2D.
+Plain JavaScript, with no build step and no server. The 3D scenes use [three.js](https://threejs.org) (MIT license), included in `lib/`, and load only when you open an exercise. If the device cannot show 3D, the simulator uses its 2D drawing.
 
-El motor repite el ciclo de un PLC: lee las entradas, resuelve el diagrama y escribe las salidas. Los perfiles se guardan en el navegador; no hay cuentas.
+The engine repeats the cycle of a PLC: it reads the inputs, solves the diagram and writes the outputs. Profiles are saved in the browser; there are no accounts.
 
-| Archivo | Qué hace |
+| File | What it does |
 | --- | --- |
-| `course.js` | Niveles, lecciones y preguntas |
-| `devices.js` | Dispositivos interactivos |
-| `engine.js` | Motor del PLC, máquinas y pruebas de cada práctica |
-| `ladder.js` | Dibujo del diagrama ladder |
-| `lab.js` | Editor y simulador |
-| `tablero.js` | Circuito del tablero, programas y prácticas 3D |
-| `taller3d.js` | Escenario, piezas y máquinas en 3D |
-| `practica3d.js` | Pasos de las prácticas 3D y taller libre |
-| `lib/` | three.js 0.170 y su licencia |
-| `main.js` | Ruta, lecciones y perfiles |
-| `style.css` | Estilos |
+| `course.js` | Levels, lessons and questions |
+| `devices.js` | Interactive devices |
+| `engine.js` | PLC engine, machines and the tests of each exercise |
+| `ladder.js` | Drawing of the ladder diagram |
+| `lab.js` | Editor and simulator |
+| `tablero.js` | Board circuit, programs and 3D exercises |
+| `taller3d.js` | 3D stage, parts and machines |
+| `practica3d.js` | Steps of the 3D exercises and the free workshop |
+| `lib/` | three.js 0.170 and its license |
+| `main.js` | Path, lessons and profiles |
+| `style.css` | Styles |
 
-## Instalar y ejecutar
+## Install and run
 
-No hay nada que instalar ni compilar. Solo necesitas [Git](https://git-scm.com) y un navegador.
+There is nothing to install or build. You only need [Git](https://git-scm.com) and a browser.
 
 ```sh
 git clone https://github.com/anidroid1184/openplc-lab.git
 cd openplc-lab
 ```
 
-Abre `index.html` con doble clic. También puedes bajar el ZIP desde el botón **Code** de GitHub.
+Double-click `index.html` to open it. You can also download the ZIP from the **Code** button on GitHub.
 
-## Haz tu propia versión
+## Make your own version
 
-1. Haz un fork de este repositorio en GitHub.
-2. En tu copia, abre **Settings > Pages**, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`, y guarda.
-3. En uno o dos minutos queda en `https://tu-usuario.github.io/openplc-lab/`. Desde ahí, cada push a `main` la actualiza.
+1. Fork this repository on GitHub.
+2. In your copy, open **Settings > Pages**, choose **Deploy from a branch**, the `main` branch and the `/ (root)` folder, and save.
+3. In a minute or two it will be at `https://your-username.github.io/openplc-lab/`. From then on, every push to `main` updates it.
 
-Para cambiar o agregar lecciones, edita `course.js`: cada nivel de `UNITS` tiene nombre, color y sus paradas. Los tipos de paso (explicación, actividad, pregunta, ordenar, emparejar y ladder) están definidos al comienzo del archivo. En las preguntas, la primera opción es la correcta; la app las mezcla.
+To change or add lessons, edit `course.js`: each level in `UNITS` has a name, a color and its stops. The kinds of steps (explanation, activity, question, sort, match and ladder) are defined at the start of the file. In the questions, the first option is the correct one; the app shuffles them.
 
-Las prácticas 3D están en `TALLER`, dentro de `tablero.js`: cada una dice después de qué parada va, qué piezas trae, qué cables la resuelven (`sol`) y qué pruebas debe pasar (`cases`).
+The 3D exercises are in `TALLER`, inside `tablero.js`: each one says which stop it comes after, which parts it includes, which wires solve it (`sol`) and which tests it must pass (`cases`).
 
-## Estado
+## Status
 
-En línea y lista para practicar. Los perfiles y el avance se guardan solo en el navegador. El contenido didáctico todavía necesita la revisión de alguien con experiencia en PLC.
+Online and ready to practice. Profiles and progress are saved only in the browser. The teaching content still needs to be reviewed by someone with PLC experience.
 
-## Planes a futuro
+## Roadmap
 
-- [ ] Mejorar el diseño de la plataforma y de las lecciones.
-- [ ] Servicio web de registro, para que cada estudiante tenga su cuenta.
-- [ ] Seguimiento del progreso desde cualquier equipo.
+- [ ] Improve the design of the platform and the lessons.
+- [ ] A web service with sign-up, so each student has an account.
+- [ ] Progress tracking from any device.
