@@ -153,9 +153,20 @@ const DRAW = {
 };
 const sceneKey = () => lesson()?.scene || S.free;
 
+// ---------- 3D view: the same machine state, drawn by taller3d.js ----------
+let on3 = false, seq3 = 0;
+const setIn = (a, dn) => { const i = scene().inputs.find(x => x.a === a); if (i.type === 'switch' || S.speed !== 'live') { if (dn) m.ctl[a] = !m.ctl[a]; } else m.ctl[a] = dn; paint(); };
+function dim() { // show the machine in 3D, or the flat drawing when the person prefers it or 3D is not available
+  const my = ++seq3, want = !S.flat; $('dim').hidden = false; $('dim').textContent = want ? 'Ver en 2D' : 'Ver en 3D';
+  const flat = () => { on3 = false; $('scene3').hidden = true; $('scene').style.display = ''; T3.stage?.stop(); paint(); };
+  if (!want) return flat();
+  T3.load().then(G => { if (my !== seq3 || !open) return; on3 = true; $('scene3').hidden = false; $('scene').style.display = 'none'; G.mount($('scene3'), 0xdbe7ff); view3 = G.machine(sceneKey(), m, { m: () => m, press: setIn, lift: a => setTimeout(() => setIn(a, false), 120) }); }).catch(() => { if (my === seq3) { flat(); $('dim').hidden = true; } });
+}
+let view3 = null;
+
 // ---------- live view ----------
 function paint() {
-  $('scene').innerHTML = DRAW[sceneKey()](m.st, m.out, m.ctl);
+  if (!on3) $('scene').innerHTML = DRAW[sceneKey()](m.st, m.out, m.ctl);
   ladderLive($('ladder'), m, S.run);
   const sensed = m.scene.sense(m.st);
   document.querySelectorAll('#lab [data-i]').forEach(e => {
@@ -195,14 +206,12 @@ function shell() { // static text and controls for the current lesson and langua
   for (const id of ['check', 'hint', 'sol']) $(id).hidden = !l;
   $('st').querySelector('summary').textContent = t('st');
 }
-function load() { m = new Machine(scene(), prog()); sel = null; hist = []; fut = []; now = null; acc = 0; $('result').innerHTML = ''; shell(); drawLadder(); drawInsp(); paint(); save(); }
+function load() { m = new Machine(scene(), prog()); sel = null; hist = []; fut = []; now = null; acc = 0; $('result').innerHTML = ''; shell(); drawLadder(); drawInsp(); paint(); save(); dim(); }
 
 const release = () => { if (S.speed === 'live') scene().inputs.forEach(i => { if (i.type === 'push') m.ctl[i.a] = false; }); };
 const press = (e, dn) => {
   const b = e.target.closest?.('button[data-i]'); if (!b) return;
-  const i = scene().inputs.find(x => x.a === b.dataset.i), a = i.a;
-  if (i.type === 'switch' || S.speed !== 'live') { if (dn) m.ctl[a] = !m.ctl[a]; } else m.ctl[a] = dn;
-  paint();
+  setIn(b.dataset.i, dn);
 };
 // a very short tap still has to last long enough to be read by one scan
 const lift = e => { const b = e.target.closest?.('button[data-i]'); if (b) setTimeout(() => press({ target: b }, false), 120); };
@@ -213,6 +222,7 @@ $('ins').addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Ent
 $('ins').addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); lift(e); } });
 addEventListener('blur', () => m && release());
 
+$('dim').onclick = () => { S.flat = !S.flat; save(); dim(); };
 $('free').onchange = e => { S.free = e.target.value; load(); };
 $('run').onclick = () => { S.run = !S.run; if (S.run) m.reset(); else m.halt(); now = null; shell(); paint(); save(); };
 $('speed').onclick = e => { const v = e.target.dataset.s; if (!v) return; S.speed = v; m.phase = 0; now = null; acc = 0; release(); shell(); paint(); save(); };
@@ -253,7 +263,7 @@ function use(id) { // load one user's programs
 use(1);
 return {
   show(id, done) { S.lesson = id; S.run = true; cb.done = done; open = true; load(); requestAnimationFrame(x => { last = x; frame(x); }); },
-  hide() { open = false; }, use,
+  hide() { if (open) { open = false; seq3++; on3 = false; T3.stage?.stop(); } }, use, get view3() { return view3; },
   drop(id) { try { localStorage.removeItem(KEY0 + id); } catch (e) {} },
   isDone: id => !!S.done[id],
   state: () => S, merge(l) { // add practices from a backup, keeping what is already here

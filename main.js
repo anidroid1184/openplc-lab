@@ -10,20 +10,23 @@ const I = {
   star: '<path d="M12 2l3 6.500 7 .9-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.9z" fill="currentColor"/>',
   check: '<path d="M4 13l5.500 5.500L20 7" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   lock: '<rect x="5" y="10.500" width="14" height="10.500" rx="2.500" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.600" fill="none"/>',
+  cube: '<path d="M12 2l9 5-9 5-9-5z" fill="currentColor"/><path d="M3 8.500l8.300 4.600V22L3 17.300z" fill="currentColor" opacity=".75"/><path d="M21 8.500l-8.300 4.600V22l8.300-4.700z" fill="currentColor" opacity=".5"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#ffc61a"/>', flame: '<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z" fill="#ff8a1f"/>'
 };
 const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 
 // ---------- users: every person on this device has their own progress ----------
 const UKEY = 'openplc-usuarios', esc = x => String(x).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const fresh = () => ({ done: {}, days: [], reach: 0 });
+const fresh = () => ({ v: 2, done: {}, days: [], reach: 0 });
 const day = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, today = () => day(new Date());
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 let U = { cur: 1, list: [{ id: 1, name: '', since: today(), face: 0 }] }, R = fresh();
 const me = () => U.list.find(u => u.id === U.cur) || U.list[0], nameIt = u => u.name || 'Invitado';
 const save = () => put(KEY + U.cur, R), saveU = () => put(UKEY, U);
 // only known lessons and well-formed dates are accepted, also from a pasted backup
-const clean = r => ({ done: Object.fromEntries(NODES.filter(n => r?.done?.[n.id]).map(n => [n.id, 1])), days: [...new Set((Array.isArray(r?.days) ? r.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)))], reach: Math.max(0, Math.min(NODES.length, r?.reach | 0)) });
+const OLD = NODES.filter(n => !n.d3); // progress saved before the 3D practices counted without them
+const reachOf = r => { const k = Math.max(0, r?.reach | 0); return r?.v === 2 ? Math.min(NODES.length, k) : k >= OLD.length ? NODES.length : NODES.indexOf(OLD[k]); };
+const clean = r => ({ v: 2, done: Object.fromEntries(NODES.filter(n => r?.done?.[n.id]).map(n => [n.id, 1])), days: [...new Set((Array.isArray(r?.days) ? r.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)))], reach: reachOf(r) });
 function useUser(id) {
   U.cur = id; saveU(); Lab.use(id); R = clean(get(KEY + id));
   for (const n of NODES) if (n.lab && Lab.isDone(n.lab)) R.done[n.id] = 1;
@@ -37,7 +40,7 @@ function streak() { // days in a row up to today or yesterday
 }
 const COLS = ['#ffffff', '#ffd54a', '#7fd0ff', '#ffa3c4', '#9be8b4', '#c9b3ff'];
 const face = (u, mood) => `<span class="face">${BIT(mood, COLS[u.face % 6])}</span>`;
-const xpOf = n => n.lab ? 20 : 10, xp = () => NODES.filter(isDone).reduce((a, n) => a + xpOf(n), 0);
+const xpOf = n => n.lab || n.d3 ? 20 : 10, xp = () => NODES.filter(isDone).reduce((a, n) => a + xpOf(n), 0);
 function drawTop() { const s = streak(); $('streak').innerHTML = ic('flame') + s + (s === 1 ? ' día' : ' días'); $('xp').innerHTML = ic('bolt') + xp() + ' XP'; $('who').innerHTML = face(me()) + '<span>Perfil</span>'; $('who').toggleAttribute('aria-current', at === 'perfil'); }
 
 // ---------- map ----------
@@ -57,7 +60,7 @@ function drawMap() {
     const deco = pts.map(([x, y]) => { const o = (x - C) / amp; if (Math.abs(o) < .7 || di >= u.deco.length) return ''; const [d, v] = u.deco[di++]; return `<div class="deco" style="left:${C - Math.sign(o) * (W / 2 - dw / 2)}px;top:${y + 12}px;width:${dw}px"><svg viewBox="0 0 320 200" aria-hidden="true">${DEV[d].draw(v, 0, 0)}</svg></div>`; }).join('');
     return `<section class="unit" style="--u:${u.c}" id="n${ui + 1}"><div class="banner" style="--p:${dn / u.nodes.length * 100}"><h2>${ui + 1}. ${u.name}</h2><p>${u.sub}</p><span class="n" aria-label="${dn} de ${u.nodes.length} completadas"><b>${dn}/${u.nodes.length}</b></span></div>
       <div class="map" style="height:${H}px"><svg class="cable" aria-hidden="true">${seg.map(s => `<path class="c0" d="${s[0]}"/>`).join('')}${seg.filter(s => s[1]).map(s => `<path class="c1" d="${s[0]}"/><path class="c2" d="${s[0]}"/>`).join('')}</svg>${deco}
-      ${u.nodes.map((x, i) => { const k = base + i, done = isDone(x), now = k === cur, lock = !done && !now && k > R.reach; return `<button class="node ${done ? 'done' : now ? 'now' : lock ? 'lock' : ''}" data-n="${x.id}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" aria-label="${x.name}${done ? ', completada' : lock ? ', bloqueada' : ''}">${now ? `<span class="say">${total ? 'Sigue aquí' : 'Empieza aquí'}</span>` : ''}<span class="k">${ic(done ? 'check' : lock ? 'lock' : x.lab ? 'lab' : x.rev ? 'star' : 'book')}</span><span class="l">${x.name}</span></button>`; }).join('')}</div></section>`;
+      ${u.nodes.map((x, i) => { const k = base + i, done = isDone(x), now = k === cur, lock = !done && !now && k > R.reach; return `<button class="node ${done ? 'done' : now ? 'now' : lock ? 'lock' : ''}" data-n="${x.id}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" aria-label="${x.name}${done ? ', completada' : lock ? ', bloqueada' : ''}">${now ? `<span class="say">${total ? 'Sigue aquí' : 'Empieza aquí'}</span>` : ''}<span class="k">${ic(done ? 'check' : lock ? 'lock' : x.d3 ? 'cube' : x.lab ? 'lab' : x.rev ? 'star' : 'book')}</span><span class="l">${x.name}</span></button>`; }).join('')}</div></section>`;
   }).join('');
   // shrink each label to its text, so the cable stays visible around it
   const rg = document.createRange();
@@ -88,16 +91,25 @@ function drawProfile(msg = '') {
   $('addu').onclick = () => { const id = Math.max(...U.list.map(x => x.id)) + 1; U.list.push({ id, name: '', since: today(), face: U.list.length % 6 }); useUser(id); save(); drawProfile(); drawTop(); scrollTo(0, 0); $('edit').click(); };
   $('exp').onclick = async () => { const S = Lab.state(), code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ v: 1, name: u.name, R, L: { progs: S.progs, done: S.done } })))); try { await navigator.clipboard.writeText(code); $('pmsg').textContent = 'Código copiado.'; } catch (e) { $('imf').hidden = false; $('code').value = code; $('code').select(); $('pmsg').textContent = 'No se pudo copiar solo. Cópialo del cuadro.'; } };
   $('imf').onsubmit = e => { e.preventDefault(); let d; try { d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('code').value.trim()), x => x.charCodeAt(0)))); if (!d.R) throw 0; } catch (x) { $('pmsg').textContent = 'Ese código no es válido. Cópialo completo e inténtalo de nuevo.'; return; }
-    const n = clean(d.R); R = { done: { ...R.done, ...n.done }, days: [...new Set([...R.days, ...n.days])], reach: Math.max(R.reach, n.reach) }; if (!u.name && typeof d.name === 'string') u.name = d.name.slice(0, 30); Lab.merge(d.L); save(); saveU(); drawProfile('Avance cargado y sumado al que ya tenías.'); drawTop(); };
+    const n = clean(d.R); R = { v: 2, done: { ...R.done, ...n.done }, days: [...new Set([...R.days, ...n.days])], reach: Math.max(R.reach, n.reach) }; if (!u.name && typeof d.name === 'string') u.name = d.name.slice(0, 30); Lab.merge(d.L); save(); saveU(); drawProfile('Avance cargado y sumado al que ya tenías.'); drawTop(); };
   const twice = (id, ask, fn) => { const b = $(id); if (!b) return; const t0 = b.textContent; let armed = 0; b.onclick = () => { if (armed) return fn(); armed = 1; b.textContent = ask; setTimeout(() => { armed = 0; b.textContent = t0; }, 4000); }; };
-  twice('wipe', 'Toca otra vez para borrar', () => { Lab.drop(U.cur); try { localStorage.removeItem(KEY + U.cur); } catch (e) {} useUser(U.cur); drawProfile('Avance borrado.'); });
-  twice('delu', 'Toca otra vez para eliminar', () => { const id = U.cur; Lab.drop(id); try { localStorage.removeItem(KEY + id); } catch (e) {} U.list = U.list.filter(x => x.id !== id); useUser(U.list[0].id); drawProfile('Perfil eliminado.'); drawTop(); scrollTo(0, 0); });
+  twice('wipe', 'Toca otra vez para borrar', () => { Lab.drop(U.cur); P3D.drop(U.cur); try { localStorage.removeItem(KEY + U.cur); } catch (e) {} useUser(U.cur); drawProfile('Avance borrado.'); });
+  twice('delu', 'Toca otra vez para eliminar', () => { const id = U.cur; Lab.drop(id); P3D.drop(id); try { localStorage.removeItem(KEY + id); } catch (e) {} U.list = U.list.filter(x => x.id !== id); useUser(U.list[0].id); drawProfile('Perfil eliminado.'); drawTop(); scrollTo(0, 0); });
+}
+// ---------- 3D practices ----------
+let from3 = false;
+function drawHub() {
+  const L = NODES.filter(n => n.d3), M = NODES.filter(n => n.lab);
+  const row = n => `<li><button class="p3" data-go="${n.id}" style="--u:${UNITS[n.ui].c}"><span class="k">${ic(isDone(n) ? 'check' : n.d3 ? 'cube' : 'lab')}</span><span><b>${n.name.replace(/^(Práctica|Reto)( 3D)?: /, '').replace(/^./, c => c.toUpperCase())}</b>${n.sub}</span><small>Nivel ${n.ui + 1}</small></button></li>`;
+  $('taller').innerHTML = `<section class="id"><div class="in"><div class="big">${face(me(), 'yay')}</div><div><h1>Prácticas 3D</h1><p>Conecta cables, presiona botones y mira correr la corriente. Están en la ruta, y aquí puedes abrir la que quieras.</p></div><button class="go sun" data-go="taller-libre">Taller libre</button></div></section>
+  <div class="pg"><section><h2>Arma el tablero</h2><ul class="p3s">${L.map(row).join('')}</ul></section><section><h2>Programa la máquina</h2><ul class="p3s">${M.map(row).join('')}</ul></section></div>`;
+  $('taller').querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 let back = null;
 $('path').addEventListener('click', e => {
   const b = e.target.closest('.node'); if (!b) return; const n = byId(b.dataset.n), i = NODES.indexOf(n), lock = b.classList.contains('lock');
   back = b.dataset.n; $('shname').textContent = n.name; $('shsub').textContent = n.sub;
-  $('shmeta').textContent = lock ? 'Todavía no llegas aquí. Si ya conoces lo anterior, puedes saltar.' : n.lab ? 'Práctica en el simulador, 20 XP' : n.rev ? 'Repaso, 10 XP' : `${n.steps.length} pasos cortos, 10 XP`;
+  $('shmeta').textContent = lock ? 'Todavía no llegas aquí. Si ya conoces lo anterior, puedes saltar.' : n.d3 ? `Práctica 3D de ${n.d3.length} pasos, 20 XP` : n.lab ? 'Práctica en el simulador 3D, 20 XP' : n.rev ? 'Repaso, 10 XP' : `${n.steps.length} pasos cortos, 10 XP`;
   $('shgo').textContent = lock ? 'Ya sé lo anterior, saltar aquí' : isDone(n) ? 'Repetir' : 'Empezar';
   $('shgo').onclick = () => { if (lock) { R.reach = i; save(); } shut(); go(n.id); };
   $('sheet').hidden = false; $('shgo').focus();
@@ -111,25 +123,32 @@ $('freego').onclick = () => go('libre');
 const go = id => { location.hash = id; };
 let at = null;
 function route() {
-  const id = location.hash.slice(1), n = byId(id), prof = id === 'perfil', lab = n?.lab || (id === 'libre' && 'free');
-  const from = byId(at) ? at : null; at = n || lab || prof ? id : null; stopStep(); Lab.hide(); $('sheet').hidden = true;
-  $('home').hidden = !!at; $('play').hidden = !(n && !n.lab); $('lab').hidden = !lab; $('perfil').hidden = !prof; $('top').hidden = !!(n || lab); drawTop();
+  const id = location.hash.slice(1), n = byId(id), prof = id === 'perfil', hub = id === 'taller', wk = id === 'taller-libre', lab = n?.lab || (id === 'libre' && 'free');
+  const from = byId(at) ? at : null; if (id === 'taller') from3 = true; else if (!n && id !== 'taller-libre') from3 = false; at = n || lab || prof || hub || wk ? id : null; stopStep(); Lab.hide(); P3D.close(); $('sheet').hidden = true;
+  $('home').hidden = !!at; $('play').hidden = !(n && !n.lab || wk); $('play').classList.remove('d3', 'free'); $('taller').hidden = !hub; $('lab').hidden = !lab; $('perfil').hidden = !prof; $('top').hidden = !!(n || lab || wk); drawTop();
   if (lab) { $('lab').style.setProperty('--u', n ? UNITS[n.ui].c : '#1f63f0'); Lab.show(lab, () => finish(n, 1)); scrollTo(0, 0); }
   else if (n) begin(n);
   else if (prof) { drawProfile(); scrollTo(0, 0); }
+  else if (hub) { drawHub(); scrollTo(0, 0); }
+  else if (wk) { P = null; $('play').style.setProperty('--u', '#1f63f0'); $('play').classList.add('d3', 'free'); $('play').querySelector('.prog i').style.width = '0'; P3D.free($('stage'), { color: '#1f63f0', user: U.cur, hold: holdable }); scrollTo(0, 0); }
   else { drawMap(); const el = /^n\d$/.test(id) ? $(id) : document.querySelector(from ? `[data-n="${from}"]` : R.reach ? '.node.now' : '#none'); el ? el.scrollIntoView({ block: el.id ? 'start' : 'center' }) : scrollTo(0, 0); if (from && el && !el.id) el.focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', route);
-$('quit').onclick = $('labquit').onclick = () => go('ruta');
+$('quit').onclick = $('labquit').onclick = () => go(from3 ? 'taller' : 'ruta');
 
 // ---------- lesson player ----------
 let P = null, raf = 0;
 function begin(n) {
-  let steps = n.steps;
+  let steps = n.steps || n.d3;
   if (n.rev) steps = shuffle(UNITS[n.ui].nodes.flatMap(x => x.steps || []).filter(s => ['q', 'sort', 'match', 'order'].includes(s.t))).slice(0, 8);
   P = { n, queue: [...steps], total: steps.length, ok: 0, miss: 0 };
   $('play').style.setProperty('--u', UNITS[n.ui].c);
   P.queue.length ? step() : finish(n, !P.miss);
+}
+
+function step3(s) {
+  $('play').classList.add('d3');
+  P3D.step(s, $('stage'), { color: UNITS[P.n.ui].c, hold: holdable, shuffle, right, miss: () => { P.miss++; }, cont, wait: () => foot('', '', 'Continuar', false, null) });
 }
 function stopStep() { cancelAnimationFrame(raf); raf = 0; }
 function bar() { const p = P.ok / P.total * 100, b = $('play').querySelector('.prog'); b.firstElementChild.style.width = p + '%'; b.setAttribute('aria-valuenow', Math.round(p)); }
@@ -140,7 +159,7 @@ function right(why) { foot('good', `<b class="h">${['¡Bien!', '¡Correcto!', '�
 function wrong(why) { P.miss++; foot('bad', `<b class="h">Casi</b>${why || ''} <span>La verás de nuevo al final.</span>`, 'Continuar', true, () => { P.queue.push(P.queue.shift()); next(); }); $('next').focus({ preventScroll: true }); }
 
 function step() {
-  stopStep(); bar(); const s = P.queue[0], st = $('stage');
+  stopStep(); bar(); const s = P.queue[0], st = $('stage'); if (P.n.d3) return step3(s);
   st.innerHTML = `<h2 tabindex="-1">${s.h}</h2>${s.p ? `<div class="talk">${BIT('ok', COLS[me().face % 6])}<p>${s.p}</p></div>` : ''}<div id="body"></div>`;
   st.scrollTop = 0; st.firstElementChild.focus({ preventScroll: true });
   STEP[s.t](s, $('body'));
@@ -240,11 +259,11 @@ const STEP = {
 };
 
 function finish(n, perfect) {
-  stopStep(); Lab.hide(); const i = NODES.indexOf(n), gain = isDone(n) ? 0 : xpOf(n);
+  stopStep(); Lab.hide(); P3D.close(); $('play').classList.remove('d3'); const i = NODES.indexOf(n), gain = isDone(n) ? 0 : xpOf(n);
   R.done[n.id] = 1; R.reach = Math.max(R.reach, i + 1); const d = today(); if (!R.days.includes(d)) R.days.push(d); save();
   const nx = NODES[i + 1], last = UNITS[n.ui].nodes.at(-1) === n, s = streak();
   $('lab').hidden = true; $('play').hidden = false; $('play').querySelector('.prog i').style.width = '100%'; scrollTo(0, 0);
-  $('stage').innerHTML = `<div class="end">${BIT('yay', COLS[me().face % 6])}<h2 tabindex="-1">${last ? '¡Nivel completado!' : n.lab ? '¡Tu programa funciona!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2><p>${last ? `Terminaste “${UNITS[n.ui].name}”.` : n.name}</p><div class="g">${gain ? `<div><b>+${gain}</b>XP</div>` : ''}<div><b>${s}</b>${s === 1 ? 'día seguido' : 'días seguidos'}</div></div>${nx ? '<button class="quiet" id="tomap">Volver a la ruta</button>' : ''}</div>`;
+  $('stage').innerHTML = `<div class="end">${BIT('yay', COLS[me().face % 6])}<h2 tabindex="-1">${last ? '¡Nivel completado!' : n.d3 ? '¡Tu tablero funciona!' : n.lab ? '¡Tu programa funciona!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2><p>${last ? `Terminaste “${UNITS[n.ui].name}”.` : n.name}</p><div class="g">${gain ? `<div><b>+${gain}</b>XP</div>` : ''}<div><b>${s}</b>${s === 1 ? 'día seguido' : 'días seguidos'}</div></div>${nx ? '<button class="quiet" id="tomap">Volver a la ruta</button>' : ''}</div>`;
   P = null; foot('', '', nx ? `Seguir: ${nx.name}` : 'Volver a la ruta', true, () => go(nx ? nx.id : 'ruta')); if (nx) $('tomap').onclick = () => go('ruta'); $('stage').querySelector('h2').focus();
 }
 

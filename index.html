@@ -10,13 +10,14 @@
 <header class="top" id="top"><a class="logo" href="#ruta">OpenPLC</a><span class="stat" id="streak"></span><span class="stat" id="xp"></span><a href="#perfil" id="who"></a></header>
 <div id="home">
   <section class="hero"><div class="in">
-    <div><h1>Aprende PLC desde cero</h1><p id="lead"></p><button class="go sun" id="cta"></button></div>
+    <div><h1>Aprende PLC desde cero</h1><p id="lead"></p><div class="bar"><button class="go sun" id="cta"></button><a class="go alt" href="#taller">Prácticas 3D</a></div></div>
     <div id="mascot"></div>
   </div></section>
   <main id="path"></main>
-  <footer><div><h2>Modo libre</h2><p>Un simulador abierto con cinco máquinas para inventar tus propios programas.</p></div><button class="go sun" id="freego">Abrir el simulador</button></footer>
+  <footer><div><h2>Modo libre</h2><p>Un simulador con cinco máquinas para inventar tus programas, y un taller 3D para cablear lo que quieras.</p></div><div class="bar"><button class="go sun" id="freego">Abrir el simulador</button><a class="go alt" href="#taller-libre">Abrir el taller 3D</a></div></footer>
 </div>
 <main id="perfil" hidden></main>
+<main id="taller" hidden></main>
 
 <div id="play" hidden>
   <div class="ptop"><button class="x" id="quit" aria-label="Salir de la lección">✕</button><div class="prog" role="progressbar" aria-label="Avance de la lección" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
@@ -31,7 +32,9 @@
     <h2 id="title"></h2><p class="goal" id="goal"></p>
     <label id="freebox" hidden><span id="freelbl"></span><select id="free"></select></label>
     <details id="idea"><summary></summary><p></p></details>
+    <div class="v3 mini" id="scene3" data-page hidden></div>
     <svg id="scene" viewBox="0 0 360 190" role="img"></svg>
+    <button id="dim" class="dim" hidden></button>
     <div class="plc"><div class="r" id="ins"></div><div class="r" id="outs"></div></div>
   </section>
   <section class="work">
@@ -49,5 +52,5 @@
 </div>
 
 <div id="sheet" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="shname"><h2 id="shname"></h2><p id="shsub"></p><p class="meta" id="shmeta"></p><button class="go" id="shgo"></button><button class="quiet" id="shno">Cerrar</button></div></div>
-<script src="engine.js"></script><script src="ladder.js"></script><script src="devices.js"></script><script src="course.js"></script><script src="lab.js"></script><script src="main.js"></script>
+<script src="engine.js"></script><script src="ladder.js"></script><script src="devices.js"></script><script src="course.js"></script><script src="tablero.js"></script><script src="taller3d.js"></script><script src="practica3d.js"></script><script src="lab.js"></script><script src="main.js"></script>
 </body></html>
