@@ -90,6 +90,10 @@ The 3D exercises are in `TALLER`, inside `tablero.js`: each one says which stop 
 
 Online and ready to practice. Profiles and progress are saved only in the browser. The teaching content still needs to be reviewed by someone with PLC experience.
 
+## Contributing and security
+
+Every change goes through a pull request with automatic checks: commit messages, versions, secrets, vulnerable packages and code analysis. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and [SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 ## Roadmap
 
 - [ ] Improve the design of the platform and the lessons.
